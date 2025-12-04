@@ -1,0 +1,45 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechBlog</title>
+    <link href="{% static 'css/base.css' %}" rel="stylesheet">
+
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="/">TechBlog</a></div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="/" class="{% if request.path == '/' %}active{% endif %}">Головна</a>
+            </li>
+            <li>
+                <a href="/posts/" class="{% if '/posts' in request.path %}active{% endif %}">Пости</a>
+            </li>
+            <li>
+                <a href="/about/" class="{% if '/about' in request.path %}active{% endif %}">Про нас</a>
+            </li>
+            <li>
+                <a href="/contact/" class="{% if '/contact' in request.path %}active{% endif %}">Контакти</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <p>© {% now "Y" %} TechBlog</p>
+</footer>
+
+</body>
+</html>
